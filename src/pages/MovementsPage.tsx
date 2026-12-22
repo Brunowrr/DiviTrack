@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { DataTable } from '../components/DataTable'
 import { EmptyState } from '../components/EmptyState'
 import { PageHeader } from '../components/PageHeader'
 import { SearchField } from '../components/SearchField'
@@ -71,7 +72,7 @@ export function MovementsPage() {
         />
       ) : (
         <div className="table-wrap panel">
-          <table>
+          <DataTable>
             <thead>
               <tr>
                 <th>Ativo</th>
@@ -97,7 +98,7 @@ export function MovementsPage() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </DataTable>
         </div>
       )}
     </section>

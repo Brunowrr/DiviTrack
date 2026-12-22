@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { DataTable } from '../components/DataTable'
 import { EmptyState } from '../components/EmptyState'
 import { Modal } from '../components/Modal'
 import { PageHeader } from '../components/PageHeader'
@@ -178,7 +179,7 @@ export function ReceiptsPage() {
         />
       ) : (
         <div className="table-wrap panel">
-          <table>
+          <DataTable>
             <thead>
               <tr>
                 <th>Ativo</th>
@@ -255,7 +256,7 @@ export function ReceiptsPage() {
                 )
               })}
             </tbody>
-          </table>
+          </DataTable>
         </div>
       )}
 

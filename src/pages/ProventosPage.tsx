@@ -1,6 +1,7 @@
 import { useMemo, useState, type FormEvent } from 'react'
 import { LoaderCircle, RefreshCw } from 'lucide-react'
 import { ConfirmDialog } from '../components/ConfirmDialog'
+import { DataTable } from '../components/DataTable'
 import { EmptyState } from '../components/EmptyState'
 import { Modal } from '../components/Modal'
 import { PageHeader } from '../components/PageHeader'
@@ -250,7 +251,7 @@ export function ProventosPage() {
         />
       ) : (
         <div className="table-wrap panel">
-          <table>
+          <DataTable>
             <thead>
               <tr>
                 <th>Empresa</th>
@@ -292,7 +293,7 @@ export function ProventosPage() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </DataTable>
         </div>
       )}
 

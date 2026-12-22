@@ -184,6 +184,7 @@ export function Layout() {
               to={item.to}
               end={item.to === '/'}
               className={({ isActive }) => (isActive ? 'mobile-link active' : 'mobile-link')}
+              onClick={() => setMoreOpen(false)}
             >
               <Icon size={16} />
               {item.short}

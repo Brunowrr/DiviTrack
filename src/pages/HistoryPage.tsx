@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { DataTable } from '../components/DataTable'
 import { EmptyState } from '../components/EmptyState'
 import { PageHeader } from '../components/PageHeader'
 import { SearchField } from '../components/SearchField'
@@ -108,7 +109,7 @@ export function HistoryPage() {
         />
       ) : (
         <div className="table-wrap panel">
-          <table>
+          <DataTable>
             <thead>
               <tr>
                 <th>Empresa pagadora</th>
@@ -140,7 +141,7 @@ export function HistoryPage() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </DataTable>
         </div>
       )}
     </section>

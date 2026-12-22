@@ -1,5 +1,6 @@
 import { useMemo, useState, type FormEvent } from 'react'
 import { ConfirmDialog } from '../components/ConfirmDialog'
+import { DataTable } from '../components/DataTable'
 import { EmptyState } from '../components/EmptyState'
 import { Modal } from '../components/Modal'
 import { PageHeader } from '../components/PageHeader'
@@ -352,7 +353,7 @@ export function PortfolioPage() {
       {historyStock ? (
         <Modal title={`Movimentações de ${historyStock.ticker}`} onClose={() => setHistoryStock(null)}>
           <div className="table-wrap">
-            <table>
+            <DataTable>
               <thead>
                 <tr>
                   <th>Data</th>
@@ -373,7 +374,7 @@ export function PortfolioPage() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </DataTable>
           </div>
         </Modal>
       ) : null}
