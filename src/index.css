@@ -1223,7 +1223,7 @@ button.stock-card-front { appearance: none; }
 }
 
 .spin { animation: spin 0.8s linear infinite; }
-.mobile-nav, .more-sheet { display: none; }
+.mobile-nav, .more-sheet, .more-backdrop { display: none; }
 
 .status-bar, .metric-tiles, .income-board, .api-grid, .api-asset-list, .settings-stack, .settings-fields, .kpi-row, .upcoming-list, .status-strip {
   display: grid;
@@ -1493,6 +1493,15 @@ button.stock-card-front { appearance: none; }
     border-radius: 12px;
   }
 
+  .more-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    border: 0;
+    background: rgba(3, 8, 16, 0.45);
+  }
+
   .more-sheet {
     display: grid;
     position: fixed;
@@ -1500,6 +1509,8 @@ button.stock-card-front { appearance: none; }
     right: 12px;
     bottom: 78px;
     z-index: 16;
+    max-height: min(70vh, 520px);
+    overflow: auto;
     padding: 12px;
     gap: 6px;
     border-radius: 18px;
@@ -1510,7 +1521,21 @@ button.stock-card-front { appearance: none; }
     animation: rise-in 200ms var(--ease);
   }
 
-  .more-sheet .nav-link { color: var(--text); }
+  .more-sheet-title {
+    margin: 0 4px 4px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .more-sheet .nav-link {
+    color: var(--text);
+    min-height: 44px;
+  }
+
+  .mobile-link, .mobile-more { min-height: 48px; }
   .toast-stack { bottom: 92px; }
 }
 

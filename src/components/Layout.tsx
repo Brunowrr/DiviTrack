@@ -201,7 +201,10 @@ export function Layout() {
         </button>
       </nav>
       {moreOpen ? (
+        <>
+        <button type="button" className="more-backdrop" aria-label="Fechar menu" onClick={() => setMoreOpen(false)} />
         <div className="more-sheet" role="dialog" aria-label="Mais páginas">
+          <p className="more-sheet-title">Menu</p>
           {mobileMore.map((item) => {
             const Icon = item.icon
             return (
@@ -221,6 +224,7 @@ export function Layout() {
             Sair
           </button>
         </div>
+        </>
       ) : null}
     </div>
   )

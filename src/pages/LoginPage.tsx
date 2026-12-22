@@ -29,6 +29,7 @@ export function LoginPage({ leaving, onSuccess }: LoginPageProps) {
   const [submitting, setSubmitting] = useState(false)
   const [alert, setAlert] = useState<(typeof ALERTS)[LoginFailure] | null>(null)
   const [shake, setShake] = useState(false)
+  const [fieldsLocked, setFieldsLocked] = useState(true)
 
   function showAlert(reason: LoginFailure) {
     setAlert(ALERTS[reason])
@@ -67,14 +68,20 @@ export function LoginPage({ leaving, onSuccess }: LoginPageProps) {
         </div>
         <p className="login-lead">Entre para acompanhar carteira, proventos e recebimentos.</p>
 
-        <form className="login-form" onSubmit={handleSubmit}>
+        <form className="login-form" autoComplete="off" onSubmit={handleSubmit}>
           <label>
             Usuário
             <span className="login-field">
               <UserRound size={16} aria-hidden="true" />
               <input
-                autoComplete="username"
+                name="divitrack-access-user"
+                autoComplete="off"
+                autoCorrect="off"
+                autoCapitalize="none"
+                spellCheck={false}
+                readOnly={fieldsLocked}
                 value={username}
+                onFocus={() => setFieldsLocked(false)}
                 onChange={(event) => setUsername(event.target.value)}
                 placeholder="Digite seu usuário"
                 disabled={submitting || leaving}
@@ -86,9 +93,12 @@ export function LoginPage({ leaving, onSuccess }: LoginPageProps) {
             <span className="login-field">
               <LockKeyhole size={16} aria-hidden="true" />
               <input
+                name="divitrack-access-pass"
                 type={showPassword ? 'text' : 'password'}
-                autoComplete="current-password"
+                autoComplete="new-password"
+                readOnly={fieldsLocked}
                 value={password}
+                onFocus={() => setFieldsLocked(false)}
                 onChange={(event) => setPassword(event.target.value)}
                 placeholder="Digite sua senha"
                 disabled={submitting || leaving}

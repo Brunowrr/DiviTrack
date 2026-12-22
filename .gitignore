@@ -15,6 +15,7 @@ dist-ssr
 .env.*
 !.env.example
 .mantle-key
+.recovered-state.json
 
 # Editor directories and files
 .vscode/*
