@@ -1,0 +1,8 @@
+export const MANTLE_BASE = 'https://mantledb.sh/v2'
+export const MANTLE_NAMESPACE = 'divitrack-bw-k7m2'
+export const MANTLE_KEY = '5929dc086333be71a394c4e1f6657b0521b8b2df59725a49ef0ae98d5770de98'
+export const MANTLE_PORTFOLIO_PATH = 'portfolio'
+export const MANTLE_PREVIOUS_PATH = 'portfolio-prev'
+export const SYNC_KEY_STORAGE = 'divitrack:sync-key'
+export const CLOUD_UPDATED_AT_KEY = 'divitrack:cloud-updated-at'
+export const SYNC_SALT_HEX = '9c4e1a77b0d25f6831ae94c0d7b8125f'
